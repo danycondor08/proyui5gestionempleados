@@ -1,0 +1,159 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "logali.gestiondeempleados",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.0",
+      "toolsId": "a0d44923-ecf7-4d03-a700-d76200b5b16d"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZEMPLOYEES_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "logali.gestiondeempleados.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+      
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "logali.gestiondeempleados.view",
+        "async": true,
+        "viewPath": "logali.gestiondeempleados.view"
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "name": "RouteCrearEmpleado",
+          "pattern": "CrearEmpleado",
+          "target": [
+            "TargetCrearEmpleado"
+          ]
+        },
+        {
+          "name": "RouteVerEmpleado",
+          "pattern": "VerEmpleado",
+          "target": [
+            "TargetVerEmpleado"
+          ]
+        },
+        {
+          "name": "RouteFirmaPedido",
+          "pattern": "FirmaPedido",
+          "target": [
+            "TargetFirmaPedido"
+          ]
+        },
+        {
+          "name": "RouteRevision",
+          "pattern": "Revision",
+          "target": [
+            "TargetRevision"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "View1",
+          "name": "View1"
+        },
+        "TargetCrearEmpleado": {
+          "id": "CrearEmpleado",
+          "name": "CrearEmpleado"
+        },
+        "TargetVerEmpleado": {
+          "id": "VerEmpleado",
+          "name": "VerEmpleado"
+        },
+        "TargetFirmaPedido": {
+          "id": "FirmaPedido",
+          "name": "FirmaPedido"
+        },
+        "TargetRevision": {
+          "id": "Revision",
+          "name": "Revision"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "logali.gestiondeempleados.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

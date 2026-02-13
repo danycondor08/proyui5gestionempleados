@@ -1,0 +1,160 @@
+<mvc:View
+    controllerName="logali.gestiondeempleados.controller.CrearEmpleado"
+    height="100%"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified">
+
+    <Page title="Crear empleado" showHeader="true">
+
+        <content>
+            <Wizard
+                id="CreateEmployeeWizard"
+                class="sapUiResponsivePadding--header sapUiResponsivePadding--content"
+                complete="wizardCompletedHandler">
+
+                
+                <WizardStep id="EmployeeTypeStep" title="Tipo de Empleado" validated="false">
+                    <MessageStrip
+                        class="sapUiSmallMarginBottom"
+                        text="Seleccione el tipo de empleado para rellenar sus datos."
+                        showIcon="true"/>
+
+                    <VBox width="100%">
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="Center"
+                            width="100%"
+                            class="sapUiSmallMarginBottom">
+
+                            <SegmentedButton
+                                id="segTipo"
+                                width="320px"
+                                selectedKey="{employeeModel>/Employee/Type}"
+                               >
+                                <items>
+                                    <SegmentedButtonItem press=".onTipoChange" icon="sap-icon://iphone" text="Interno" class="sapUiTinyMarginEnd" key="0"/>
+                                    <SegmentedButtonItem press=".onTipoChange" icon="sap-icon://sys-monitor" text="Autónomo" class="sapUiTinyMarginEnd" key="1"/>
+                                    <SegmentedButtonItem press=".onTipoChange" icon="sap-icon://manager" text="Gerente" key="2"/>
+                                </items>
+                            </SegmentedButton>
+
+                        </HBox>
+                    </VBox>
+                </WizardStep>
+
+                
+                <WizardStep
+                    id="wizEmpleadoStep"                
+                    validated="false"
+                    title="Datos del empleado"
+                    activate="additionalInfoValidation">
+
+                    <MessageStrip
+                        class="sapUiSmallMarginBottom"
+                        text="Completa los datos obligatorios para poder continuar."
+                        showIcon="true"/>
+
+                    <form:SimpleForm editable="true" layout="ResponsiveGridLayout">
+
+                        <Label text="Nombre" required="true"/>
+                        <Input
+                            id="inNombre"
+                            placeholder="Ingrese sus nombres"
+                            liveChange="additionalInfoValidation"
+                            value="{employeeModel>/Employee/FirstName}"/>
+
+                        <Label text="Apellido" required="true"/>
+                        <Input
+                            id="inApellido"
+                            placeholder="Ingrese sus apellidos"
+                            liveChange="additionalInfoValidation"
+                            value="{employeeModel>/Employee/LastName}"/>
+
+                        
+                        <Label  text="{= ${employeeModel>/Employee/Type} === '1' ? 'CIF' : 'DNI'}" required="true"/>
+                        <Input
+                      
+                            type="Tel"
+                            maxLength="8"
+                            placeholder="Ingrese documento"
+                            liveChange=".onDniLiveChange"
+                            value="{employeeModel>/Employee/Dni}"/>
+
+                    
+                        <Label  text="{= ${employeeModel>/Employee/Type} === '1' ? 'Precio diario' : 'Salario Bruto anual'}" required="true"/>
+                  
+                        <VBox width="100%">
+                            <Slider
+                                id="slSalary"
+                                enableTickmarks="true"
+                                min="12000"
+                                max="80000"
+                                value="{employeeModel>/Employee/UserToSalary/0/Amount}"                                 
+                                step="1000"
+                                class="sapUiMediumMarginBottom"
+                                width="100%"/>
+                        </VBox>                      
+                        <Label text="Fecha Incorporación:" required="true"/>
+                        <DatePicker
+                            id="dpIncorp"
+                            width="100%"
+                             value="{employeeModel>/Employee/CreationDate}"
+                            placeholder="dd/MM/yyyy"
+                            displayFormat="dd/MM/yyyy"/>
+                    </form:SimpleForm>
+                </WizardStep>
+
+                
+                <WizardStep
+                    id="OptionalInfoStep"
+                    validated="true"
+                    activate="optionalStepActivation"
+                    title="Información adicional">
+
+                    <MessageStrip
+                        class="sapUiSmallMarginBottom"
+                        text="Puedes completar datos adicionales. Si no, presiona Verificar/Finalizar."
+                        showIcon="true"/>
+
+                    <form:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                        <Label text="Comentario"/>
+                        <TextArea id="taComment" rows="4" value="{employeeModel>/Employee/UserToSalary/0/Comments}" placeholder="Escribe un comentario (opcional)"/>
+
+                        <Label text="Adjuntos"/>
+                        <u:FileUploader
+                            id="fuFiles"
+                            width="100%"
+                            tooltip="Adjuntar archivo"
+                            placeholder="Selecciona un archivo"/>
+                    </form:SimpleForm>
+                    <!--<Button
+                    id="btnReview"
+                    text="Review"
+                    type="Emphasized"
+                    icon="sap-icon://inspect"
+                    press="onReview"/>-->
+
+
+                </WizardStep>
+
+            </Wizard>
+        </content>
+
+        
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button
+                    text="Cancelar"
+                    type="Negative"
+                    icon="sap-icon://decline"
+                    press=".onCancelar"/>
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+</mvc:View>

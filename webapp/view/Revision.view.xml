@@ -1,0 +1,85 @@
+<mvc:View
+  controllerName="logali.gestiondeempleados.controller.Revision"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:form="sap.ui.layout.form"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Page title="Crear empleado - Revisión" showHeader="true">
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        
+        <Panel headerText="1. Tipo de empleado" class="sapUiSmallMarginBottom">
+          <content>
+            <HBox justifyContent="SpaceBetween" alignItems="Center" width="100%">
+              <VBox>
+                <ObjectStatus title="Tipo" text="{employee>/type}"/>
+              </VBox>
+
+              <Button text="Editar" type="Transparent" press=".onEditStep1"/>
+            </HBox>
+          </content>
+        </Panel>
+
+        <!-- 2. Datos empleado -->
+        <Panel headerText="2. Datos empleado" class="sapUiSmallMarginBottom">
+          <content>
+            <HBox justifyContent="SpaceBetween" alignItems="Start" width="100%">
+             <form:SimpleForm editable="false" layout="ResponsiveGridLayout" width="100%">
+                <Label text="Nombre"/>
+                <Text text="{employeeModel>/Employee/FirstName}"/>
+                <Label text="Apellido"/>
+                <Text text="{employeeModel>/Employee/LastName}"/>
+
+                <Label text="DNI"/>
+                <Text text="{employeeModel>/Employee/Dni}"/>
+
+                <Label text="CIF"/>
+                <Text text="{employeeModel>/Employee/Dni}"/>
+
+                <Label text="Salario bruto anual"/>
+                <Text text="{employeeModel>/Employee/UserToSalary/0/Amount}"/>
+
+                <Label text="Precio diario"/>
+                <Text text="{employeeModel>/Employee/UserToSalary/0/Amount}"/>
+
+                <Label text="Fecha incorporación"/>
+                <Text text="{path:'employeeModel>/Employee/CreationDate', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}"/>
+                  </form:SimpleForm>
+
+              <Button text="Editar" type="Transparent" press=".onEditStep2"/>
+            </HBox>
+          </content>
+        </Panel>
+
+        <!-- 3. Información adicional -->
+        <Panel headerText="3. Información adicional">
+          <content>
+            <HBox justifyContent="SpaceBetween" alignItems="Start" width="100%">
+              <form:SimpleForm editable="false" layout="ResponsiveGridLayout" width="100%">
+                <Label text="Comentarios"/>
+                <Text text="{employee>/comentarios}"/>
+
+                <Label text="Documentos"/>
+                <Text text="(pendiente upload)"/>
+             </form:SimpleForm>
+
+              <Button text="Editar" type="Transparent" press=".onEditStep3"/>
+            </HBox>
+          </content>
+        </Panel>
+
+      </VBox>
+    </content>
+
+    <footer>
+      <OverflowToolbar>
+        <ToolbarSpacer/>
+        <Button text="Guardar" type="Emphasized" icon="sap-icon://save" press=".onGuardar"/>
+        <Button text="Cancelar" type="Negative" icon="sap-icon://decline" press=".onCancelar"/>
+      </OverflowToolbar>
+    </footer>
+
+  </Page>
+</mvc:View>

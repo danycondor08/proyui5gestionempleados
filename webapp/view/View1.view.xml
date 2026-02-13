@@ -1,0 +1,77 @@
+<mvc:View
+    controllerName="logali.gestiondeempleados.controller.View1"
+    height="100%"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+>
+    <Page showHeader="true" titleAlignment="Center" title="Soluciones DanyTech">
+
+        <content>
+        
+            <VBox class="sapUiTinyMargin">
+				<Panel expandable="true" expanded="true" headerText="Empleados" width="auto" class="sapUiResponsiveMargin">
+		<content>
+			<l:HorizontalLayout
+                    id="TileContainerExpanded"
+                    allowWrapping="true"
+                    class="sapUiTinyMarginTopBottom"
+                >
+                    <GenericTile
+                        class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+                        header="Crear Empleados"
+                        press="onCreaEmpleados"
+                        
+                    >
+                        <TileContent
+                            
+                        >
+                            <ImageContent src="sap-icon://add-employee" />
+                        </TileContent>
+                    </GenericTile>
+					<GenericTile
+                        class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+                        header="Ver Empleados"
+						press=".onVerEmpleados"
+                        
+                    >
+                        <TileContent
+                            
+                        >
+                            <ImageContent src="sap-icon://employee-lookup" />
+                        </TileContent>
+                    </GenericTile>
+                </l:HorizontalLayout>
+		</content>
+	</Panel>
+                
+				<Panel expandable="true" expanded="true" headerText="Firmar Pedidos" width="auto" class="sapUiResponsiveMargin">
+		<content>
+			<l:HorizontalLayout
+                    
+                    allowWrapping="true"
+                    class="sapUiTinyMarginTopBottom"
+                >
+                <GenericTile
+					class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+					header="Firmar Pedidos"
+					press=".onFirmarPedidos">
+
+				<TileContent>
+					<ImageContent src="sap-icon://write-new-document"/>
+				</TileContent>
+
+			</GenericTile>
+
+					
+                </l:HorizontalLayout>
+		</content>
+	</Panel>
+    
+        
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

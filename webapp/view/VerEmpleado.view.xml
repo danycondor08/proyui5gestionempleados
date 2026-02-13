@@ -1,0 +1,67 @@
+<mvc:View
+    controllerName="logali.gestiondeempleados.controller.VerEmpleado"
+    height="100%"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f">
+
+    <Page showHeader="true" title="Ver Empleados">
+        <content>
+
+            
+            <f:FlexibleColumnLayout
+                id="fcl"
+                layout="TwoColumnsBeginExpanded">
+
+                
+                <f:beginColumnPages>
+                    <Page id="masterPage" title="Empleados">
+                        <subHeader>
+                            <Toolbar>
+                                <SearchField
+                                    id="sfEmployees"
+                                    width="100%"
+                                    placeholder="Buscar"
+                                    liveChange=".onSearchEmployees"/>
+                            </Toolbar>
+                        </subHeader>
+
+                        <content>
+                            <List
+                                id="lstEmployees"
+                                mode="SingleSelectMaster"
+                                growing="true"
+                                growingScrollToLoad="true"
+                                selectionChange=".onSelectEmployee"
+                                items="{/Employees}">
+
+                                
+                                <StandardListItem
+                                    title="{fullName}"
+                                    description="{dni}"
+                                    icon="sap-icon://employee"
+                                    iconDensityAware="false"
+                                    iconInset="false"
+                                    type="Active"/>
+                            </List>
+                        </content>
+                    </Page>
+                </f:beginColumnPages>
+
+                
+                <f:midColumnPages>
+                    <Page id="detailPage" title="Detalle">
+                        <content>
+                            <VBox class="sapUiLargeMarginTop sapUiSmallMarginBegin sapUiSmallMarginEnd" width="100%">
+                                <Text text="Seleccione un empleado" textAlign="Center" width="100%"/>
+                            </VBox>
+                        </content>
+                    </Page>
+                </f:midColumnPages>
+
+            </f:FlexibleColumnLayout>
+
+        </content>
+    </Page>
+</mvc:View>
